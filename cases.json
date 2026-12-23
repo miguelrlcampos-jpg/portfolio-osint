@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "title": "Caso #01 — Geolocalização e Checagem Temporal (5 Rodadas TimeGuessr)",
+    "category": "Geolocalização & OSINT Visual",
+    "date": "Dezembro 2026",
+    "tools": "Google Lens • Google Maps • Pesquisa Aberta",
+    "summary": "Bateria de 5 investigações visuais em fontes abertas com registro de pistas, falsos positivos, limitações operacionais e validação cruzada. Pontuação acumulada: 32.327 / 50.000 (média de 6.465 por rodada).",
+    "clues": [
+      "Rodada 1/5 (Estocolmo, Suécia — 2006): Torre com 'Gondolen' correlacionada a restaurante local e 'Blå Bodarna' ao fundo.",
+      "Rodada 2/5 (Países Baixos — 1978): Nome de clube holandês no barco cruzado com a faixa do programa 'Te Land Ter Zee en in de Lucht'.",
+      "Rodada 3/5 (Londres, Reino Unido — 1977): Isolamento facial no Google Lens (Lucien Ginsburg / Serge Gainsbourg e Jane Birkin) validado por publicação de 2020 no Instagram (Soho, Londres, abril de 1977).",
+      "Rodada 4/5 (Moscovo, Rússia — 1989): Bandeira e inscrição em pergaminho diplomático em evento ligado a Mikhail Gorbachev.",
+      "Rodada 5/5 (Colónia, Alemanha — 2016): Placa veicular alemã via Google Lens, fachada do BBBank e viaturas RTL INFO junto à Catedral de Colónia."
+    ],
+    "falsePositives": [
+      "Rodada 1/5: Ano em 1914 antes da checagem dos elementos modernos (cartazes das eleições suecas de 2006) e limitação de zoom do mapa (94,6 km — Uppsala vs. Estocolmo).",
+      "Rodada 2/5: Ancoragem em edição de 1973 associada a Veurne (Bélgica), gerando desvio de 218,5 km e 5 anos.",
+      "Rodada 4/5: Correspondência visual para o NorthPark Mall (EUA) e foto histórica de 2006, desviando o marcador em 9.344,7 km (17 anos).",
+      "Rodada 5/5: Hipótese inicial em Londres; após confirmar Alemanha, marcador na sede do BBBank (Karlsruhe) em vez da filial em Colónia (425,1 km) e ano puxado pela data da foto de referência (2023) em vez do evento (2016)."
+    ],
+    "conclusion": "A triangulação de pistas independentes e o recorte facial sustentaram a precisão da bateria (destaque para 9.758/10.000 na Rodada 3/5). As falhas das Rodadas 4 e 5 reforçaram a checagem de idioma secundário, distinção entre sede e filial e validação da data do fato.",
+    "media": [
+      { "kind": "Evidência", "label": "Rodada 1/5 — 4.691 pts (94,6 km)", "url": "img/caso01-r1.jpg" },
+      { "kind": "Evidência", "label": "Rodada 2/5 — 8.573 pts (218,5 km)", "url": "img/caso01-r2.jpg" },
+      { "kind": "Evidência", "label": "Rodada 3/5 — 9.758 pts (Ano Exato)", "url": "img/caso01-r3.jpg" },
+      { "kind: "Evidência", "label": "Rodada 4/5 — 1.668 pts (Falso Positivo EUA)", "url: "img/caso01-r4.jpg" },
+      { "kind: "Evidência", "label": "Rodada 5/5 — 7.637 pts (425,1 km)", "url: "img/caso01-r5.jpg" }
+    ]
+  }
+]

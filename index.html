@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio OSINT & Geolocalização</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #13151a;
+      --panel-2: #191c23;
+      --text: #f1f3f7;
+      --muted: #9aa2b1;
+      --line: #262b36;
+      --gold: #d8a93c;
+      --gold-soft: rgba(216, 169, 60, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(216, 169, 60, 0.35);
+      margin-bottom: 10px;
+    }
+
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); }
+
+    .case-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    h2 { margin: 0; font-size: 1.25rem; }
+    h3 { margin: 18px 0 8px; font-size: 0.96rem; color: var(--gold); }
+
+    .meta { color: var(--muted); font-size: 0.88rem; margin: 6px 0 14px; }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+    li { margin-bottom: 6px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .shot {
+      margin: 0;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      background: #090a0d;
+    }
+
+    .shot figcaption { padding: 10px; font-size: 0.83rem; }
+    .kind {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">OSINT • GEOLOCALIZAÇÃO</span>
+      <h1>Portfólio Investigativo</h1>
+      <p class="subtitle">Casos documentados com evidências, fontes, falsos positivos e validação cruzada.</p>
+    </header>
+    <main id="cases"></main>
+  </div>
+
+  <script>
+    const FALLBACK_CASES = [
+      {
+        id: 1,
+        title: "Caso #01 — Geolocalização e Checagem Temporal (5 Rodadas TimeGuessr)",
+        category: "Geolocalização & OSINT Visual",
+        date: "Dezembro 2026",
+        tools: "Google Lens • Google Maps • Pesquisa Aberta",
+        summary: "Bateria de 5 investigações visuais em fontes abertas com registro de pistas, falsos positivos, limitações operacionais e validação cruzada. Pontuação acumulada: 32.327 / 50.000 (média de 6.465 por rodada).",
+        clues: [
+          "Rodada 1/5 (Estocolmo, Suécia — 2006): Torre com 'Gondolen' correlacionada a restaurante local e 'Blå Bodarna' ao fundo.",
+          "Rodada 2/5 (Países Baixos — 1978): Nome de clube holandês no barco cruzado com a faixa do programa 'Te Land Ter Zee en in de Lucht'.",
+          "Rodada 3/5 (Londres, Reino Unido — 1977): Isolamento facial no Google Lens (Lucien Ginsburg / Serge Gainsbourg e Jane Birkin) validado por publicação de 2020 no Instagram (Soho, Londres, abril de 1977).",
+          "Rodada 4/5 (Moscovo, Rússia — 1989): Bandeira e inscrição em pergaminho diplomático em evento ligado a Mikhail Gorbachev.",
+          "Rodada 5/5 (Colónia, Alemanha — 2016): Placa veicular alemã via Google Lens, fachada do BBBank e viaturas RTL INFO junto à Catedral de Colónia."
+        ],
+        falsePositives: [
+          "Rodada 1/5: Ano em 1914 antes da checagem dos elementos modernos (cartazes das eleições suecas de 2006) e limitação de zoom do mapa (94,6 km — Uppsala vs. Estocolmo).",
+          "Rodada 2/5: Ancoragem em edição de 1973 associada a Veurne (Bélgica), gerando desvio de 218,5 km e 5 anos.",
+          "Rodada 4/5: Correspondência visual para o NorthPark Mall (EUA) e foto histórica de 2006, desviando o marcador em 9.344,7 km (17 anos).",
+          "Rodada 5/5: Hipótese inicial em Londres; após confirmar Alemanha, marcador na sede do BBBank (Karlsruhe) em vez da filial em Colónia (425,1 km) e ano puxado pela data da foto de referência (2023) em vez do evento (2016)."
+        ],
+        conclusion: "A triangulação de pistas independentes e o recorte facial sustentaram a precisão da bateria (destaque para 9.758/10.000 na Rodada 3/5). As falhas das Rodadas 4 e 5 reforçaram a checagem de idioma secundário, distinção entre sede e filial e validação da data do fato.",
+        media: [
+          { kind: "Evidência", label: "Rodada 1/5 — 4.691 pts (94,6 km)", url: "img/caso01-r1.jpg" },
+          { kind: "Evidência", label: "Rodada 2/5 — 8.573 pts (218,5 km)", url: "img/caso01-r2.jpg" },
+          { kind: "Evidência", label: "Rodada 3/5 — 9.758 pts (Ano Exato)", url: "img/caso01-r3.jpg" },
+          { kind: "Evidência", label: "Rodada 4/5 — 1.668 pts (Falso Positivo EUA)", url: "img/caso01-r4.jpg" },
+          { kind: "Evidência", label: "Rodada 5/5 — 7.637 pts (425,1 km)", url: "img/caso01-r5.jpg" }
+        ]
+      }
+    ];
+
+    const esc = (s = "") => String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+    function render(cases) {
+      const target = document.getElementById("cases");
+      target.innerHTML = cases.map(c => `
+        <article class="case-card">
+          <div class="case-head">
+            <h2>${esc(c.title)}</h2>
+            <span class="badge">${esc(c.category || "OSINT")}</span>
+          </div>
+          <div class="meta">${esc(c.date || "")}${c.tools ? " • " + esc(c.tools) : ""}</div>
+          <p>${esc(c.summary || "")}</p>
+          ${c.clues?.length ? `<h3>Pistas</h3><ul>${c.clues.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+          ${c.falsePositives?.length ? `<h3>Falsos Positivos Descartados</h3><ul>${c.falsePositives.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+          ${c.conclusion ? `<h3>Conclusão</h3><p>${esc(c.conclusion)}</p>` : ""}
+          ${c.media?.length ? `
+            <h3>Evidências e Fontes</h3>
+            <div class="gallery">
+              ${c.media.map(m => `
+                <figure class="shot">
+                  <img src="${esc(m.url)}" alt="${esc(m.label || "")}" loading="lazy" />
+                  <figcaption>
+                    <span class="kind">${esc(m.kind || "Evidência")}</span>
+                    ${esc(m.label || "")}
+                  </figcaption>
+                </figure>
+              `).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    fetch("cases.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => render(Array.isArray(data) && data.length ? data : FALLBACK_CASES))
+      .catch(() => render(FALLBACK_CASES));
+  </script>
+</body>
+</html>
